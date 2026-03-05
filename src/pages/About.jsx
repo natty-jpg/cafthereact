@@ -1,76 +1,82 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-export default function About() {
+const About = () => {
     return (
-        <div style={{ backgroundColor: "#faf8f5", minHeight: "100vh", paddingBottom: "60px", fontFamily: "Georgia, serif" }}>
+        <div style={{ fontFamily: "Georgia, serif", background: "linear-gradient(180deg, #FFFFFF 0%, #F5F2EB 100%)", minHeight: "100vh", paddingBottom: "80px" }}>
 
-            {/* EN-TÊTE */}
-            <header style={{ backgroundColor: "#b45309", color: "white", padding: "60px 5%", textAlign: "center" }}>
-                <h1 style={{ fontSize: "36px", margin: "0 0 16px 0", fontWeight: "normal" }}>Notre Histoire</h1>
-                <p style={{ margin: 0, fontSize: "18px", opacity: 0.9, maxWidth: "700px", marginInline: "auto", lineHeight: "1.6" }}>
-                    De la graine à la tasse, découvrez la passion qui anime CafThé depuis nos débuts.
+            {/* EN-TÊTE BLEU NUIT */}
+            <header style={{
+                background: "linear-gradient(135deg, #0F171E 0%, #1A2530 100%)",
+                color: "white", padding: "80px 5%", textAlign: "center"
+            }}>
+                <h1 style={{ fontSize: "42px", margin: "0 0 15px 0", fontWeight: "normal", color: "#C5A059" }}>
+                    Notre Héritage
+                </h1>
+                <p style={{ margin: "0 auto", fontSize: "18px", opacity: 0.9, maxWidth: "600px", fontStyle: "italic", color: "#D9D0C1" }}>
+                    L'art de l'excellence, de la sélection des terroirs jusqu'à la dégustation.
                 </p>
             </header>
 
-            <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "40px 20px" }}>
+            <div style={{ maxWidth: "1000px", margin: "80px auto 0", padding: "0 5%" }}>
 
-                {/* SECTION 1 : INTRODUCTION */}
-                <section style={{ textAlign: "center", marginBottom: "60px" }}>
-                    <h2 style={{ color: "#3d1c08", fontSize: "28px", marginBottom: "20px" }}>L'art de la dégustation</h2>
-                    <p style={{ color: "#555", fontSize: "16px", lineHeight: "1.8", maxWidth: "800px", margin: "0 auto" }}>
-                        CafThé est né d'une idée simple : rassembler les amateurs de boissons chaudes autour de produits d'exception.
-                        Nous parcourons le monde à la recherche des meilleurs terroirs, des petits producteurs passionnés et des récoltes les plus fines
-                        pour vous offrir un voyage gustatif inoubliable à chaque gorgée.
-                    </p>
-                </section>
-
-                {/* SECTION 2 : NOS SPÉCIALITÉS (Grille) */}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "30px", marginBottom: "60px" }}>
-
-                    {/* Carte Café */}
-                    <div style={{ backgroundColor: "white", padding: "30px", borderRadius: "12px", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", textAlign: "center" }}>
-                        <div style={{ fontSize: "40px", marginBottom: "15px" }}>☕</div>
-                        <h3 style={{ color: "#c0622a", fontSize: "22px", marginBottom: "15px" }}>Nos Cafés</h3>
-                        <p style={{ color: "#666", fontSize: "15px", lineHeight: "1.6" }}>
-                            Torréfiés de manière artisanale, nos grains de café proviennent des plus hauts plateaux d'Éthiopie, de Colombie ou du Brésil.
-                            Que vous aimiez les notes fruitées, chocolatées ou corsées, notre sélection réveillera vos sens.
+                {/* SECTION 1 : LA PHILOSOPHIE */}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "50px", alignItems: "center", marginBottom: "80px" }}>
+                    <div style={{ flex: 1, minWidth: "300px" }}>
+                        <h2 style={{ color: "#1A2530", fontSize: "28px", fontWeight: "normal", marginBottom: "20px" }}>Une Quête de Perfection</h2>
+                        <div style={{ width: "50px", height: "2px", background: "#C5A059", marginBottom: "20px" }}></div>
+                        <p style={{ color: "#555", lineHeight: "1.8", fontSize: "16px" }}>
+                            Fondée sur la passion des grands crus, la Maison CafThé parcourt le monde à la recherche des récoltes les plus rares. Nous collaborons exclusivement avec des artisans passionnés, respectueux de leur terre et de leurs traditions.
+                        </p>
+                        <p style={{ color: "#555", lineHeight: "1.8", fontSize: "16px" }}>
+                            Chaque grain de café, chaque feuille de thé que nous sélectionnons raconte l'histoire d'un terroir d'exception.
                         </p>
                     </div>
-
-                    {/* Carte Thé */}
-                    <div style={{ backgroundColor: "white", padding: "30px", borderRadius: "12px", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", textAlign: "center" }}>
-                        <div style={{ fontSize: "40px", marginBottom: "15px" }}>🍵</div>
-                        <h3 style={{ color: "#c0622a", fontSize: "22px", marginBottom: "15px" }}>Nos Thés</h3>
-                        <p style={{ color: "#666", fontSize: "15px", lineHeight: "1.6" }}>
-                            Thés verts du Japon, thés noirs de l'Inde ou thés blancs délicats de Chine : nos feuilles sont cueillies à la main
-                            pour préserver tous leurs arômes et leurs bienfaits naturels. Un moment de pure sérénité.
-                        </p>
+                    <div style={{ flex: 1, minWidth: "300px" }}>
+                        <img
+                            src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=800&q=80"
+                            alt="Plantation de café"
+                            style={{ width: "100%", height: "400px", objectFit: "cover", border: "1px solid #eaeaea" }}
+                        />
                     </div>
+                </div>
 
-                    {/* Carte Accessoires */}
-                    <div style={{ backgroundColor: "white", padding: "30px", borderRadius: "12px", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", textAlign: "center" }}>
-                        <div style={{ fontSize: "40px", marginBottom: "15px" }}>🍯</div>
-                        <h3 style={{ color: "#c0622a", fontSize: "22px", marginBottom: "15px" }}>Nos Accessoires</h3>
-                        <p style={{ color: "#666", fontSize: "15px", lineHeight: "1.6" }}>
-                            Le bon matériel fait toute la différence. Filtres V60, théières en fonte, mugs artisanaux ou moulins de précision :
-                            nous vous équipons avec le meilleur pour sublimer vos préparations à la maison.
+                {/* SECTION 2 : LE SAVOIR-FAIRE */}
+                <div style={{ display: "flex", flexWrap: "wrap-reverse", gap: "50px", alignItems: "center", marginBottom: "80px" }}>
+                    <div style={{ flex: 1, minWidth: "300px" }}>
+                        <img
+                            src="https://images.unsplash.com/photo-1576092762791-dd9e2220c4af?w=800&q=80"
+                            alt="Préparation du thé"
+                            style={{ width: "100%", height: "400px", objectFit: "cover", border: "1px solid #eaeaea" }}
+                        />
+                    </div>
+                    <div style={{ flex: 1, minWidth: "300px" }}>
+                        <h2 style={{ color: "#1A2530", fontSize: "28px", fontWeight: "normal", marginBottom: "20px" }}>L'Artisanat Sublime</h2>
+                        <div style={{ width: "50px", height: "2px", background: "#C5A059", marginBottom: "20px" }}></div>
+                        <p style={{ color: "#555", lineHeight: "1.8", fontSize: "16px" }}>
+                            La torréfaction et l'assemblage sont des arts subtils qui exigent précision et intuition. Nos maîtres torréfacteurs et nos sommeliers du thé travaillent chaque jour pour sublimer les arômes naturels de nos produits.
+                        </p>
+                        <p style={{ color: "#555", lineHeight: "1.8", fontSize: "16px" }}>
+                            Notre promesse : vous offrir une expérience de dégustation inoubliable, digne des plus grands palaces.
                         </p>
                     </div>
                 </div>
 
-                {/* BOUTON RETOUR BOUTIQUE */}
-                <div style={{ textAlign: "center" }}>
+                {/* BOUTON DE REDIRECTION */}
+                <div style={{ textAlign: "center", marginTop: "60px" }}>
                     <Link to="/boutique" style={{
-                        display: "inline-block", backgroundColor: "#c0622a", color: "white",
-                        padding: "14px 30px", borderRadius: "8px", textDecoration: "none",
-                        fontWeight: "bold", fontSize: "16px", transition: "transform 0.2s"
+                        background: "#1A2530", color: "#C5A059", padding: "16px 40px",
+                        border: "none", fontSize: "14px", fontWeight: "bold",
+                        cursor: "pointer", textTransform: "uppercase", letterSpacing: "1px",
+                        textDecoration: "none", display: "inline-block"
                     }}>
-                        Visiter la boutique
+                        Découvrir la Collection
                     </Link>
                 </div>
 
             </div>
         </div>
     );
-}
+};
+
+export default About;

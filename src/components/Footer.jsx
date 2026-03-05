@@ -1,93 +1,77 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-export default function Footer() {
+const Footer = () => {
     return (
         <footer style={{
-            background: "#1a1008",
-            color: "white",
-            padding: "50px 20px 20px",
-            marginTop: "60px",
+            background: "#1A2530", // Le Bleu Nuit de la Maison
+            color: "#D9D0C1",      // Un beige clair très doux pour le texte
+            padding: "60px 5% 30px",
+            fontFamily: "Georgia, serif",
+            marginTop: "60px"
         }}>
-            <div style={{
-                maxWidth: "1100px",
-                margin: "0 auto",
-                display: "flex",
-                gap: "40px",
-                flexWrap: "wrap",
-                marginBottom: "40px",
-            }}>
-                {/* Colonne 1 : Logo + description */}
-                <div style={{ flex: 2, minWidth: "200px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "14px" }}>
-                        <div style={{
-                            width: "40px", height: "40px",
-                            borderRadius: "50%",
-                            background: "#c0622a",
-                            display: "flex", alignItems: "center", justifyContent: "center",
-                            fontSize: "18px",
-                        }}>
-                            ☕
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "40px", marginBottom: "40px" }}>
+
+                {/* SECTION 1 : LE LOGO ET LA DESCRIPTION */}
+                <div style={{ flex: "1", minWidth: "250px" }}>
+                    <Link to="/" style={{ display: "inline-block", textDecoration: "none", marginBottom: "20px" }}>
+
+                        {/* VOTRE LOGO EST ICI 👇 */}
+                        <img
+                            src="/Images/Icons/logo.png"
+                            alt="Logo CafThé"
+                            style={{
+                                width: "70px", height: "70px",
+                                borderRadius: "50%", objectFit: "cover",
+                                marginBottom: "10px", border: "2px solid #C5A059"
+                            }}
+                        />
+                        <div style={{ fontSize: "24px", fontWeight: "bold" }}>
+                            <span style={{ color: "#F8F5F0" }}>Caf</span>
+                            <span style={{ color: "#C5A059" }}>Thé</span>
                         </div>
-                        <span style={{ fontWeight: "bold", fontSize: "18px" }}>CafThé</span>
-                    </div>
-                    <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "14px", lineHeight: "1.7", margin: 0 }}>
-                        Votre destination pour les meilleurs cafés et thés du monde entier.
+                    </Link>
+
+                    <p style={{ lineHeight: "1.6", fontSize: "14px", opacity: 0.8 }}>
+                        L'excellence du café et l'élégance du thé. Une sélection prestigieuse pour les palais les plus exigeants.
                     </p>
                 </div>
 
-                {/* Colonne 2 : Navigation */}
-                <div style={{ flex: 1, minWidth: "120px" }}>
-                    <h4 style={{ fontSize: "15px", fontWeight: "bold", marginBottom: "16px", color: "white" }}>Navigation</h4>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                        <Link to="/" style={styleLienFooter}>Accueil</Link>
-                        <Link to="/boutique" style={styleLienFooter}>Boutique</Link>
-                        <Link to="/about" style={styleLienFooter}>À propos</Link>
-                        <Link to="/contact" style={styleLienFooter}>Contact</Link>
-                    </div>
+                {/* SECTION 2 : LES LIENS DE LA MAISON */}
+                <div style={{ flex: "1", minWidth: "200px" }}>
+                    <h3 style={{ color: "#C5A059", fontSize: "18px", marginBottom: "20px", textTransform: "uppercase", letterSpacing: "1px" }}>
+                        La Maison
+                    </h3>
+                    <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: "2.2", fontSize: "14px" }}>
+                        <li><Link to="/about" style={{ color: "#D9D0C1", textDecoration: "none", transition: "color 0.2s" }} onMouseOver={e => e.target.style.color = "#C5A059"} onMouseOut={e => e.target.style.color = "#D9D0C1"}>Notre Héritage</Link></li>
+                        <li><Link to="/boutique" style={{ color: "#D9D0C1", textDecoration: "none", transition: "color 0.2s" }} onMouseOver={e => e.target.style.color = "#C5A059"} onMouseOut={e => e.target.style.color = "#D9D0C1"}>La Collection</Link></li>
+                        <li><Link to="/cart" style={{ color: "#D9D0C1", textDecoration: "none", transition: "color 0.2s" }} onMouseOver={e => e.target.style.color = "#C5A059"} onMouseOut={e => e.target.style.color = "#D9D0C1"}>Ma Sélection</Link></li>
+                    </ul>
                 </div>
 
-                {/* Colonne 3 : Catégories */}
-                <div style={{ flex: 1, minWidth: "120px" }}>
-                    <h4 style={{ fontSize: "15px", fontWeight: "bold", marginBottom: "16px", color: "white" }}>Catégories</h4>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                        <Link to="/café" style={styleLienFooter}>Cafés</Link>
-                        <Link to="/thé" style={styleLienFooter}>Thés</Link>
-                        <Link to="/accessoire" style={styleLienFooter}>Accessoires</Link>
-                        {/* Page pas encore créée → grisée */}
-                        <span style={{ ...styleLienFooter, opacity: 0.4, cursor: "default" }}>Coffrets cadeaux (bientôt)</span>
-                    </div>
-                </div>
-
-                {/* Colonne 4 : Contact */}
-                <div style={{ flex: 1, minWidth: "160px" }}>
-                    <h4 style={{ fontSize: "15px", fontWeight: "bold", marginBottom: "16px", color: "white" }}>Contact</h4>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                        <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "14px", margin: 0 }}>✉ contact@cafthe.fr</p>
-                        <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "14px", margin: 0 }}>📞 +33 1 23 45 67 88</p>
-                        <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "14px", margin: 0 }}>📍 Paris, France</p>
-                    </div>
+                {/* SECTION 3 : LA CONCIERGERIE (CONTACT) */}
+                <div style={{ flex: "1", minWidth: "200px" }}>
+                    <h3 style={{ color: "#C5A059", fontSize: "18px", marginBottom: "20px", textTransform: "uppercase", letterSpacing: "1px" }}>
+                        Conciergerie
+                    </h3>
+                    <p style={{ margin: "0 0 10px 0", fontSize: "14px" }}>📍 12 Avenue des Champs-Élysées, Paris</p>
+                    <p style={{ margin: "0 0 10px 0", fontSize: "14px" }}>📞 +33 1 23 45 67 89</p>
+                    <p style={{ margin: "0 0 10px 0", fontSize: "14px" }}>✉️ contact@cafthe-maison.com</p>
                 </div>
             </div>
 
-            {/* Copyright */}
+            {/* COPYRIGHT */}
             <div style={{
-                maxWidth: "1100px",
-                margin: "0 auto",
-                borderTop: "1px solid rgba(255,255,255,0.1)",
+                borderTop: "1px solid rgba(197, 160, 89, 0.2)", /* Ligne fine dorée */
                 paddingTop: "20px",
                 textAlign: "center",
+                fontSize: "12px",
+                opacity: 0.7
             }}>
-                <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "13px", margin: 0 }}>
-                    © 2026 CafThé. Tous droits réservés.
-                </p>
+                © {new Date().getFullYear()} Maison CafThé. Tous droits réservés.
             </div>
         </footer>
     );
-}
-
-const styleLienFooter = {
-    color: "rgba(255,255,255,0.6)",
-    textDecoration: "none",
-    fontSize: "14px",
 };
+
+export default Footer;

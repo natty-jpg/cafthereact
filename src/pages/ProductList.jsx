@@ -63,12 +63,16 @@ const ProductList = () => {
         <div style={{ backgroundColor: "#faf8f5", minHeight: "100vh", paddingBottom: "60px" }}>
 
             {/* EN-TÊTE */}
-            <header style={{ backgroundColor: "#b45309", color: "white", padding: "40px 5%" }}>
-                <h1 style={{ fontSize: "32px", margin: "0 0 10px 0", fontWeight: "normal", fontFamily: "Georgia, serif" }}>
-                    Notre Boutique
+            {/* EN-TÊTE BLEU NUIT */}
+            <header style={{
+                background: "linear-gradient(135deg, #0F171E 0%, #1A2530 100%)",
+                color: "white", padding: "40px 5%"
+            }}>
+                <h1 style={{ fontSize: "32px", margin: "0 0 10px 0", fontWeight: "normal", fontFamily: "Georgia, serif", color: "#C5A059" }}>
+                    La Collection
                 </h1>
                 <p style={{ margin: 0, fontSize: "16px", opacity: 0.9 }}>
-                    Découvrez notre sélection complète de cafés et thés d'exception
+                    Découvrez notre sélection complète de cafés de spécialité et de thés d'exception
                 </p>
             </header>
 

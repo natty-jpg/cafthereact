@@ -1,109 +1,103 @@
 import React, { useState } from "react";
 
-export default function Contact() {
-    // États pour le formulaire de contact
-    const [nom, setNom] = useState("");
-    const [email, setEmail] = useState("");
-    const [message, setMessage] = useState("");
+const Contact = () => {
     const [envoye, setEnvoye] = useState(false);
 
-    // Fonction quand on clique sur "Envoyer"
-    const handleEnvoyer = (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        // Ici, on pourrait connecter un vrai service d'envoi d'email plus tard
         setEnvoye(true);
-        setTimeout(() => {
-            setEnvoye(false);
-            setNom(""); setEmail(""); setMessage("");
-        }, 4000);
+        // Ici, vous pourrez ajouter la logique pour envoyer vraiment le message plus tard
     };
 
     return (
-        <div style={{ backgroundColor: "#faf8f5", minHeight: "100vh", paddingBottom: "60px", fontFamily: "Georgia, serif" }}>
+        <div style={{ fontFamily: "Georgia, serif", background: "linear-gradient(180deg, #FFFFFF 0%, #F5F2EB 100%)", minHeight: "100vh", paddingBottom: "80px" }}>
 
-            {/* EN-TÊTE */}
-            <header style={{ backgroundColor: "#b45309", color: "white", padding: "60px 5%", textAlign: "center" }}>
-                <h1 style={{ fontSize: "36px", margin: "0 0 16px 0", fontWeight: "normal" }}>Contactez-nous</h1>
-                <p style={{ margin: 0, fontSize: "18px", opacity: 0.9, maxWidth: "700px", marginInline: "auto" }}>
-                    Une question sur nos produits ? Un conseil de préparation ? Nous sommes là pour vous.
+            {/* EN-TÊTE BLEU NUIT */}
+            <header style={{
+                background: "linear-gradient(135deg, #0F171E 0%, #1A2530 100%)",
+                color: "white", padding: "80px 5%", textAlign: "center"
+            }}>
+                <h1 style={{ fontSize: "42px", margin: "0 0 15px 0", fontWeight: "normal", color: "#C5A059" }}>
+                    La Conciergerie
+                </h1>
+                <p style={{ margin: "0 auto", fontSize: "18px", opacity: 0.9, maxWidth: "600px", fontStyle: "italic", color: "#D9D0C1" }}>
+                    Notre équipe est à votre entière disposition pour répondre à toutes vos exigences.
                 </p>
             </header>
 
-            <div style={{
-                maxWidth: "1100px", margin: "0 auto", padding: "60px 20px",
-                display: "flex", flexWrap: "wrap", gap: "40px"
-            }}>
+            <div style={{ maxWidth: "1000px", margin: "60px auto 0", padding: "0 5%", display: "flex", flexWrap: "wrap", gap: "60px" }}>
 
-                {/* COLONNE GAUCHE : INFORMATIONS */}
-                <div style={{ flex: "1", minWidth: "300px" }}>
-                    <h2 style={{ color: "#3d1c08", fontSize: "24px", marginBottom: "20px" }}>Nos coordonnées</h2>
-                    <p style={{ color: "#666", lineHeight: "1.6", marginBottom: "30px" }}>
-                        N'hésitez pas à nous contacter ou à venir nous rendre visite dans notre boutique parisienne.
-                        Notre équipe de passionnés se fera un plaisir de vous conseiller.
+                {/* BLOC COORDONNÉES */}
+                <div style={{ flex: 1, minWidth: "300px" }}>
+                    <h2 style={{ color: "#1A2530", fontSize: "24px", fontWeight: "normal", marginBottom: "20px", textTransform: "uppercase", letterSpacing: "1px" }}>
+                        La Maison CafThé
+                    </h2>
+                    <div style={{ width: "40px", height: "2px", background: "#C5A059", marginBottom: "30px" }}></div>
+
+                    <p style={{ color: "#555", lineHeight: "1.8", fontSize: "16px", marginBottom: "30px" }}>
+                        Pour un conseil de dégustation, une commande spéciale ou un renseignement sur nos collections, n'hésitez pas à solliciter nos experts.
                     </p>
 
-                    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
-                            <div style={{ fontSize: "24px" }}>📍</div>
-                            <div>
-                                <strong style={{ color: "#333", display: "block" }}>Adresse</strong>
-                                <span style={{ color: "#666" }}>12 rue des Arômes, 75000 Paris</span>
-                            </div>
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
-                            <div style={{ fontSize: "24px" }}>📞</div>
-                            <div>
-                                <strong style={{ color: "#333", display: "block" }}>Téléphone</strong>
-                                <span style={{ color: "#666" }}>+33 1 23 45 67 88</span>
-                            </div>
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
-                            <div style={{ fontSize: "24px" }}>✉️</div>
-                            <div>
-                                <strong style={{ color: "#333", display: "block" }}>Email</strong>
-                                <span style={{ color: "#666" }}>contact@cafthe.fr</span>
-                            </div>
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
-                            <div style={{ fontSize: "24px" }}>⏰</div>
-                            <div>
-                                <strong style={{ color: "#333", display: "block" }}>Horaires</strong>
-                                <span style={{ color: "#666" }}>Du lundi au samedi, de 9h à 19h</span>
-                            </div>
-                        </div>
+                    <div style={{ marginBottom: "20px" }}>
+                        <h4 style={{ color: "#1A2530", fontSize: "14px", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 5px" }}>Adresse Prestigieuse</h4>
+                        <p style={{ color: "#555", margin: 0, fontStyle: "italic" }}>12 Avenue des Champs-Élysées, 75008 Paris, France</p>
+                    </div>
+
+                    <div style={{ marginBottom: "20px" }}>
+                        <h4 style={{ color: "#1A2530", fontSize: "14px", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 5px" }}>Ligne Privilège</h4>
+                        <p style={{ color: "#555", margin: 0, fontStyle: "italic" }}>+33 1 23 45 67 89</p>
+                    </div>
+
+                    <div style={{ marginBottom: "20px" }}>
+                        <h4 style={{ color: "#1A2530", fontSize: "14px", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 5px" }}>Courrier Électronique</h4>
+                        <p style={{ color: "#555", margin: 0, fontStyle: "italic" }}>conciergerie@cafthe-maison.com</p>
                     </div>
                 </div>
 
-                {/* COLONNE DROITE : FORMULAIRE */}
-                <div style={{ flex: "1.5", minWidth: "300px", backgroundColor: "white", padding: "40px", borderRadius: "12px", boxShadow: "0 4px 15px rgba(0,0,0,0.05)" }}>
-                    <h2 style={{ color: "#3d1c08", fontSize: "24px", marginBottom: "20px" }}>Envoyez-nous un message</h2>
+                {/* BLOC FORMULAIRE */}
+                <div style={{ flex: 1, minWidth: "300px", background: "white", padding: "40px", border: "1px solid #eaeaea", boxShadow: "0 10px 30px rgba(0,0,0,0.02)" }}>
+                    <h3 style={{ color: "#1A2530", fontSize: "20px", fontWeight: "normal", marginBottom: "30px", textAlign: "center", textTransform: "uppercase", letterSpacing: "1px" }}>
+                        Écrivez-nous
+                    </h3>
 
                     {envoye ? (
-                        <div style={{ backgroundColor: "#dcfce7", color: "#166534", padding: "20px", borderRadius: "8px", textAlign: "center" }}>
-                            <strong>Message envoyé avec succès !</strong><br />
-                            Nous vous répondrons dans les plus brefs délais.
+                        <div style={{ textAlign: "center", padding: "40px 0" }}>
+                            <div style={{ fontSize: "40px", marginBottom: "15px" }}>✉️</div>
+                            <h4 style={{ color: "#C5A059", fontSize: "18px", marginBottom: "10px" }}>Message transmis</h4>
+                            <p style={{ color: "#555", fontStyle: "italic" }}>Notre conciergerie vous répondra dans les plus brefs délais.</p>
                         </div>
                     ) : (
-                        <form onSubmit={handleEnvoyer} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                             <div>
-                                <label style={styleLabel}>Votre nom</label>
-                                <input type="text" required value={nom} onChange={(e) => setNom(e.target.value)} style={styleInput} placeholder="Jean Dupont" />
+                                <label style={labelStyle}>Nom complet</label>
+                                <input type="text" required style={inputStyle} placeholder="Jean Dupont" />
                             </div>
 
                             <div>
-                                <label style={styleLabel}>Votre email</label>
-                                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} style={styleInput} placeholder="jean@email.com" />
+                                <label style={labelStyle}>Adresse e-mail</label>
+                                <input type="email" required style={inputStyle} placeholder="jean.dupont@email.com" />
                             </div>
 
                             <div>
-                                <label style={styleLabel}>Votre message</label>
-                                <textarea required value={message} onChange={(e) => setMessage(e.target.value)} style={{ ...styleInput, minHeight: "150px", resize: "vertical" }} placeholder="Comment pouvons-nous vous aider ?"></textarea>
+                                <label style={labelStyle}>Sujet de votre demande</label>
+                                <select style={inputStyle}>
+                                    <option>Conseil de dégustation</option>
+                                    <option>Suivi d'une commande</option>
+                                    <option>Demande professionnelle</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label style={labelStyle}>Votre message</label>
+                                <textarea required rows="5" style={{...inputStyle, resize: "vertical"}} placeholder="Comment pouvons-nous vous aider ?"></textarea>
                             </div>
 
                             <button type="submit" style={{
-                                backgroundColor: "#c0622a", color: "white", border: "none",
-                                padding: "14px", borderRadius: "8px", fontWeight: "bold",
-                                fontSize: "16px", cursor: "pointer", marginTop: "10px"
+                                background: "#1A2530", color: "#C5A059", padding: "16px",
+                                border: "none", fontSize: "12px", fontWeight: "bold",
+                                cursor: "pointer", textTransform: "uppercase", letterSpacing: "1px",
+                                marginTop: "10px", transition: "background 0.3s"
                             }}>
                                 Envoyer le message
                             </button>
@@ -114,24 +108,29 @@ export default function Contact() {
             </div>
         </div>
     );
-}
+};
 
-// Styles réutilisables pour le formulaire
-const styleLabel = {
+// Styles partagés pour le formulaire
+const labelStyle = {
     display: "block",
     marginBottom: "8px",
-    color: "#4a2e1a",
-    fontWeight: "bold",
-    fontSize: "14px"
+    color: "#1A2530",
+    fontSize: "12px",
+    textTransform: "uppercase",
+    letterSpacing: "1px",
+    fontWeight: "bold"
 };
 
-const styleInput = {
+const inputStyle = {
     width: "100%",
-    padding: "12px",
-    borderRadius: "8px",
-    border: "1px solid #e5e7eb",
+    padding: "12px 15px",
+    border: "1px solid #ddd",
+    background: "#FAFAFA",
+    color: "#333",
     fontFamily: "inherit",
-    fontSize: "15px",
-    boxSizing: "border-box",
-    outlineColor: "#c0622a"
+    fontSize: "14px",
+    outline: "none",
+    boxSizing: "border-box" // Très important pour que les champs ne débordent pas
 };
+
+export default Contact;

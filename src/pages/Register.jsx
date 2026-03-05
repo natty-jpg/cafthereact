@@ -1,300 +1,103 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-function Register() {
-    const navigate = useNavigate();
-
-    // Ce que l'utilisateur tape
-    const [prenom, setPrenom] = useState("");
+const Register = () => {
     const [nom, setNom] = useState("");
     const [email, setEmail] = useState("");
-    const [motDePasse, setMotDePasse] = useState("");
-    const [confirmMotDePasse, setConfirmMotDePasse] = useState("");
+    const [password, setPassword] = useState("");
 
-    // Messages
-    const [erreur, setErreur] = useState("");
-    const [succes, setSucces] = useState("");
-    const [chargement, setChargement] = useState(false);
-
-    // ---- Quand on clique sur "Créer mon compte" ----
-    const handleInscription = async () => {
-
-        // Vérification 1 : tous les champs sont remplis ?
-        if (!prenom || !nom || !email || !motDePasse || !confirmMotDePasse) {
-            setErreur("Veuillez remplir tous les champs.");
-            return;
-        }
-
-        // Vérification 2 : l'email est valide ?
-        if (!email.includes("@")) {
-            setErreur("Veuillez entrer une adresse email valide.");
-            return;
-        }
-
-        // Vérification 3 : mot de passe assez long ?
-        if (motDePasse.length < 6) {
-            setErreur("Le mot de passe doit contenir au moins 6 caractères.");
-            return;
-        }
-
-        // Vérification 4 : les deux mots de passe sont identiques ?
-        if (motDePasse !== confirmMotDePasse) {
-            setErreur("Les mots de passe ne correspondent pas.");
-            return;
-        }
-
-        setChargement(true);
-        setErreur("");
-
-        try {
-            // On envoie les données au backend
-            // Ton backend attend : nom, prenom, email, mdp  (voir ClientController.js ligne : const { nom, prenom, email, mdp } = req.body)
-            const reponse = await fetch("/api/clients/register", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({
-                    nom: nom,         // ← ton backend attend "nom"
-                    prenom: prenom,   // ← ton backend attend "prenom"
-                    email: email,     // ← ton backend attend "email"
-                    mdp: motDePasse,  // ← ton backend attend "mdp" (pas "password" !)
-                }),
-            });
-
-            const donnees = await reponse.json();
-
-            if (!reponse.ok) {
-                // Erreur du serveur (ex: email déjà utilisé)
-                setErreur(donnees.message || "Une erreur est survenue lors de l'inscription.");
-            } else {
-                // Inscription réussie !
-                setSucces("Compte créé avec succès ! Redirection vers la connexion...");
-                setTimeout(() => {
-                    navigate("/login");
-                }, 2000);
-            }
-
-        } catch (err) {
-            setErreur("Impossible de se connecter au serveur.");
-        }
-
-        setChargement(false);
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        // Logique de création de compte à insérer ici
+        console.log("Création de compte pour :", nom, email);
     };
 
     return (
-        <div style={{
-            minHeight: "100vh",
-            background: "#faf8f5",
-            fontFamily: "Georgia, serif",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "20px",
-        }}>
+        <div style={{ fontFamily: "Georgia, serif", background: "linear-gradient(180deg, #FFFFFF 0%, #F5F2EB 100%)", minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "60px 20px" }}>
 
-            {/* ===== CARTE D'INSCRIPTION ===== */}
-            <div style={{
-                background: "white",
-                borderRadius: "16px",
-                boxShadow: "0 4px 24px rgba(0,0,0,0.10)",
-                width: "100%",
-                maxWidth: "460px",
-                overflow: "hidden",
-            }}>
+            <div style={{ maxWidth: "450px", width: "100%", background: "white", padding: "50px 40px", border: "1px solid #eaeaea", boxShadow: "0 10px 40px rgba(0,0,0,0.04)" }}>
 
-                {/* Bandeau orange */}
-                <div style={{
-                    background: "linear-gradient(135deg, #3d1c08, #c0622a)",
-                    padding: "32px 20px",
-                    textAlign: "center",
-                    color: "white",
-                }}>
-                    <div style={{ fontSize: "36px", marginBottom: "10px" }}>☕</div>
-                    <h1 style={{ fontSize: "24px", fontWeight: "bold", margin: "0 0 6px" }}>
-                        Créer un compte
+                <div style={{ textAlign: "center", marginBottom: "40px" }}>
+                    <h1 style={{ fontSize: "28px", color: "#1A2530", fontWeight: "normal", margin: "0 0 10px", textTransform: "uppercase", letterSpacing: "1px" }}>
+                        Rejoindre la Maison
                     </h1>
-                    <p style={{ fontSize: "14px", opacity: 0.85, margin: 0 }}>
-                        Rejoignez la communauté Cal'the
+                    <div style={{ width: "40px", height: "2px", background: "#C5A059", margin: "0 auto 15px" }}></div>
+                    <p style={{ color: "#888", fontStyle: "italic", fontSize: "14px", margin: 0 }}>
+                        Créez votre Compte Privilège pour une expérience sur mesure
                     </p>
                 </div>
 
-                {/* Formulaire */}
-                <div style={{ padding: "32px" }}>
-
-                    {/* Message d'erreur */}
-                    {erreur && (
-                        <div style={{
-                            background: "#fff0ed",
-                            border: "1px solid #f5c0b0",
-                            borderRadius: "8px",
-                            padding: "12px 16px",
-                            color: "#c0320a",
-                            fontSize: "14px",
-                            marginBottom: "20px",
-                        }}>
-                            ⚠️ {erreur}
-                        </div>
-                    )}
-
-                    {/* Message de succès */}
-                    {succes && (
-                        <div style={{
-                            background: "#f0fff4",
-                            border: "1px solid #b0e8c0",
-                            borderRadius: "8px",
-                            padding: "12px 16px",
-                            color: "#1a7a3a",
-                            fontSize: "14px",
-                            marginBottom: "20px",
-                        }}>
-                            ✅ {succes}
-                        </div>
-                    )}
-
-                    {/* Prénom et Nom côte à côte */}
-                    <div style={{ display: "flex", gap: "12px", marginBottom: "18px" }}>
-
-                        <div style={{ flex: 1 }}>
-                            <label style={{ display: "block", fontWeight: "bold", fontSize: "13px", marginBottom: "6px", color: "#4a2e1a" }}>
-                                Prénom
-                            </label>
-                            <input
-                                type="text"
-                                placeholder="Jean"
-                                value={prenom}
-                                onChange={(e) => setPrenom(e.target.value)}
-                                style={styleChamp}
-                            />
-                        </div>
-
-                        <div style={{ flex: 1 }}>
-                            <label style={{ display: "block", fontWeight: "bold", fontSize: "13px", marginBottom: "6px", color: "#4a2e1a" }}>
-                                Nom
-                            </label>
-                            <input
-                                type="text"
-                                placeholder="Dupont"
-                                value={nom}
-                                onChange={(e) => setNom(e.target.value)}
-                                style={styleChamp}
-                            />
-                        </div>
-
+                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "25px" }}>
+                    <div>
+                        <label style={labelStyle}>Nom complet</label>
+                        <input
+                            type="text"
+                            required
+                            value={nom}
+                            onChange={(e) => setNom(e.target.value)}
+                            style={inputStyle}
+                            placeholder="Jean Dupont"
+                        />
                     </div>
 
-                    {/* Champ Email */}
-                    <div style={{ marginBottom: "18px" }}>
-                        <label style={{ display: "block", fontWeight: "bold", fontSize: "13px", marginBottom: "6px", color: "#4a2e1a" }}>
-                            Adresse email
-                        </label>
+                    <div>
+                        <label style={labelStyle}>Adresse e-mail</label>
                         <input
                             type="email"
-                            placeholder="votre@email.com"
+                            required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            style={styleChamp}
+                            style={inputStyle}
+                            placeholder="votre@email.com"
                         />
                     </div>
 
-                    {/* Champ Mot de passe */}
-                    <div style={{ marginBottom: "18px" }}>
-                        <label style={{ display: "block", fontWeight: "bold", fontSize: "13px", marginBottom: "6px", color: "#4a2e1a" }}>
-                            Mot de passe
-                        </label>
+                    <div>
+                        <label style={labelStyle}>Mot de passe</label>
                         <input
                             type="password"
-                            placeholder="Minimum 6 caractères"
-                            value={motDePasse}
-                            onChange={(e) => setMotDePasse(e.target.value)}
-                            style={styleChamp}
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            style={inputStyle}
+                            placeholder="••••••••"
                         />
                     </div>
 
-                    {/* Champ Confirmer mot de passe */}
-                    <div style={{ marginBottom: "24px" }}>
-                        <label style={{ display: "block", fontWeight: "bold", fontSize: "13px", marginBottom: "6px", color: "#4a2e1a" }}>
-                            Confirmer le mot de passe
-                        </label>
-                        <input
-                            type="password"
-                            placeholder="Répétez votre mot de passe"
-                            value={confirmMotDePasse}
-                            onChange={(e) => setConfirmMotDePasse(e.target.value)}
-                            style={{
-                                ...styleChamp,
-                                // Bordure rouge si les mots de passe ne correspondent pas
-                                border: confirmMotDePasse && confirmMotDePasse !== motDePasse
-                                    ? "2px solid #e05a2a"
-                                    : "2px solid #e8e0d8",
-                            }}
-                        />
-                        {/* Petit avertissement sous le champ */}
-                        {confirmMotDePasse && confirmMotDePasse !== motDePasse && (
-                            <p style={{ color: "#e05a2a", fontSize: "12px", margin: "5px 0 0" }}>
-                                ⚠ Les mots de passe ne correspondent pas
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Bouton Créer mon compte */}
-                    <button
-                        onClick={handleInscription}
-                        disabled={chargement}
-                        style={{
-                            width: "100%",
-                            background: chargement ? "#d4956a" : "#c0622a",
-                            color: "white",
-                            border: "none",
-                            borderRadius: "8px",
-                            padding: "14px",
-                            fontSize: "15px",
-                            fontWeight: "bold",
-                            cursor: chargement ? "not-allowed" : "pointer",
-                            fontFamily: "Georgia, serif",
-                            marginBottom: "20px",
-                        }}
-                    >
-                        {chargement ? "Création en cours..." : "Créer mon compte"}
+                    <button type="submit" style={{
+                        background: "#1A2530", color: "#C5A059", padding: "16px",
+                        border: "none", fontSize: "12px", fontWeight: "bold",
+                        cursor: "pointer", textTransform: "uppercase", letterSpacing: "1px",
+                        marginTop: "10px", transition: "background 0.3s", width: "100%"
+                    }}>
+                        Créer mon compte
                     </button>
+                </form>
 
-                    {/* Séparateur */}
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-                        <div style={{ flex: 1, height: "1px", background: "#e8e0d8" }} />
-                        <span style={{ fontSize: "12px", color: "#bbb" }}>ou</span>
-                        <div style={{ flex: 1, height: "1px", background: "#e8e0d8" }} />
-                    </div>
-
-                    {/* Lien connexion */}
-                    <p style={{ textAlign: "center", fontSize: "14px", color: "#666", margin: "0 0 12px" }}>
-                        Déjà un compte ?{" "}
-                        <Link to="/login" style={{ color: "#c0622a", fontWeight: "bold", textDecoration: "none" }}>
-                            Se connecter
-                        </Link>
-                    </p>
-
-                    {/* Retour accueil */}
-                    <p style={{ textAlign: "center", margin: 0 }}>
-                        <Link to="/" style={{ fontSize: "13px", color: "#aaa", textDecoration: "none" }}>
-                            ← Retour à l'accueil
-                        </Link>
-                    </p>
-
+                <div style={{ textAlign: "center", marginTop: "30px", paddingTop: "30px", borderTop: "1px solid #eaeaea" }}>
+                    <p style={{ color: "#555", fontSize: "14px", margin: "0 0 15px" }}>Vous êtes déjà membre ?</p>
+                    <Link to="/login" style={{
+                        color: "#1A2530", fontSize: "12px", fontWeight: "bold", textDecoration: "none",
+                        textTransform: "uppercase", letterSpacing: "1px", borderBottom: "1px solid #C5A059", paddingBottom: "3px"
+                    }}>
+                        S'identifier
+                    </Link>
                 </div>
-            </div>
 
+            </div>
         </div>
     );
-}
+};
 
-const styleChamp = {
-    width: "100%",
-    padding: "12px 14px",
-    borderRadius: "8px",
-    border: "2px solid #e8e0d8",
-    fontSize: "14px",
-    fontFamily: "Georgia, serif",
-    boxSizing: "border-box",
-    outline: "none",
+// Styles partagés
+const labelStyle = {
+    display: "block", marginBottom: "8px", color: "#1A2530", fontSize: "11px",
+    textTransform: "uppercase", letterSpacing: "1px", fontWeight: "bold"
+};
+
+const inputStyle = {
+    width: "100%", padding: "14px 15px", border: "1px solid #ddd", background: "#FAFAFA",
+    color: "#333", fontFamily: "inherit", fontSize: "14px", outline: "none", boxSizing: "border-box"
 };
 
 export default Register;

@@ -1,17 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-
+import { CartContext } from "../context/CartContext.jsx"; // <-- 1. ON IMPORTE LE PANIER
 
 export default function Navbar() {
     const location = useLocation();
     const navigate = useNavigate();
 
+    // <-- 2. ON RÉCUPÈRE LE NOMBRE TOTAL D'ARTICLES
+    const { quantiteTotale } = useContext(CartContext);
 
-
-    // État pour le menu burger (mobile)
     const [menuMobileOuvert, setMenuMobileOuvert] = useState(false);
-
-    // États pour la barre de recherche
     const [rechercheOuverte, setRechercheOuverte] = useState(false);
     const [termeRecherche, setTermeRecherche] = useState("");
 
@@ -45,17 +43,25 @@ export default function Navbar() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 5%" }}>
 
                 {/* LOGO */}
+                {/* LOGO MODIFIÉ : BLEU NUIT & OR */}
                 <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
-                    <span style={{ fontSize: "26px" }}>☕</span>
-                    <span style={{ fontSize: "22px", fontWeight: "bold", fontFamily: "Georgia, serif", color: "#b45309" }}>CafThé</span>
+                    <img
+                        src="/Images/Icons/logo.png"
+                        alt="Logo CafThé"
+                        style={{ width: "65px", height: "65px", borderRadius: "50%", objectFit: "cover" }}
+                    />
+                    <span style={{ fontSize: "24px", fontWeight: "bold", fontFamily: "Georgia, serif" }}>
+        <span style={{ color: "#1A2530" }}>Caf</span>
+        <span style={{ color: "#C5A059" }}>Thé</span>
+    </span>
                 </Link>
 
-                {/* MENU DESKTOP (Caché sur mobile via CSS) */}
+                {/* MENU DESKTOP */}
                 <nav className="menu-desktop" style={{ gap: "35px" }}>
-                    <Link to="/" style={styleLien("/")}>Accueil</Link>
-                    <Link to="/boutique" style={styleLien("/boutique")}>Boutique</Link>
-                    <Link to="/about" style={styleLien("/about")}>À propos</Link>
-                    <Link to="/contact" style={styleLien("/contact")}>Contact</Link>
+                    <Link to="/" style={styleLien("/")}>La Maison</Link>
+                    <Link to="/boutique" style={styleLien("/boutique")}>Nos Collections</Link>
+                    <Link to="/about" style={styleLien("/about")}>Savoir-Faire</Link>
+                    <Link to="/contact" style={styleLien("/contact")}>Conciergerie</Link>
                 </nav>
 
                 {/* ICÔNES DROITE + BURGER */}
@@ -67,25 +73,33 @@ export default function Navbar() {
                         </svg>
                     </button>
 
-                    {/* Icônes Desktop (Cachées sur mobile) */}
                     <div className="menu-desktop" style={{ display: "flex", alignItems: "center", gap: "20px" }}>
                         <Link to="/login" style={{ textDecoration: "none", color: "#4b5563", display: "flex", alignItems: "center", gap: "6px" }}>
                             👤 Connexion
                         </Link>
-                        <Link to="/cart" style={{ textDecoration: "none", color: "#4b5563" }}>🛒</Link>
+
+                        {/* ICÔNE PANIER AVEC BULLE ROUGE 👇 */}
+                        <Link to="/cart" style={{ textDecoration: "none", color: "#4b5563", position: "relative", fontSize: "20px" }}>
+                            🛒
+                            {quantiteTotale > 0 && (
+                                <span style={{
+                                    position: "absolute", top: "-8px", right: "-10px",
+                                    background: "#e03e2d", color: "white", borderRadius: "50%",
+                                    padding: "2px 6px", fontSize: "11px", fontWeight: "bold",
+                                    boxShadow: "0 2px 4px rgba(0,0,0,0.2)"
+                                }}>
+                                    {quantiteTotale}
+                                </span>
+                            )}
+                        </Link>
                     </div>
 
-                    {/* BOUTON BURGER (Affiché uniquement sur mobile via CSS) */}
-                    <button
-                        className="burger-btn"
-                        onClick={() => setMenuMobileOuvert(!menuMobileOuvert)}
-                    >
+                    <button className="burger-btn" onClick={() => setMenuMobileOuvert(!menuMobileOuvert)}>
                         {menuMobileOuvert ? "✕" : "☰"}
                     </button>
                 </div>
             </div>
 
-            {/* BARRE DE RECHERCHE */}
             {rechercheOuverte && (
                 <div style={{ padding: "12px 5%", background: "#fffdf9", display: "flex", gap: "10px" }}>
                     <input type="text" placeholder="Rechercher..." value={termeRecherche} onChange={(e) => setTermeRecherche(e.target.value)} style={{ flex: 1, padding: "10px", borderRadius: "8px", border: "1px solid #ccc" }} />
@@ -93,12 +107,13 @@ export default function Navbar() {
                 </div>
             )}
 
-            {/* MENU DÉROULANT MOBILE */}
             <div className={`menu-mobile-container ${menuMobileOuvert ? "ouvert" : ""}`}>
-                <Link to="/" style={styleLien("/")} onClick={() => setMenuMobileOuvert(false)}>Accueil</Link>
-                <Link to="/boutique" style={styleLien("/boutique")} onClick={() => setMenuMobileOuvert(false)}>Boutique</Link>
-                <Link to="/login" style={styleLien("/login")} onClick={() => setMenuMobileOuvert(false)}>👤 Connexion</Link>
-                <Link to="/cart" style={styleLien("/cart")} onClick={() => setMenuMobileOuvert(false)}>🛒 Mon Panier</Link>
+                <Link to="/" style={styleLien("/")} onClick={() => setMenuMobileOuvert(false)}>La Maison</Link>
+                <Link to="/boutique" style={styleLien("/boutique")} onClick={() => setMenuMobileOuvert(false)}>Nos Collections</Link>
+                <Link to="/login" style={styleLien("/login")} onClick={() => setMenuMobileOuvert(false)}>👤 Mon Compte Privilège</Link>
+                <Link to="/cart" style={styleLien("/cart")} onClick={() => setMenuMobileOuvert(false)}>
+                    🛒 Ma Sélection {quantiteTotale > 0 ? `(${quantiteTotale})` : ""}
+                </Link>
             </div>
         </header>
     );

@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
-import "../styles/Home.css"; // <-- IMPORT DU FICHIER D'ANIMATIONS !
+import { CartContext } from "../context/CartContext.jsx";
+import ProductCard from "../components/ProductCard.jsx"; // Utilise la carte produit !
+import "../styles/Home.css";
 
-// ---- LA PAGE HOME ----
 function Home() {
-
+    const { ajouterAuPanier } = useContext(CartContext);
     const [produits, setProduits] = useState([]);
     const [chargement, setChargement] = useState(true);
     const [erreur, setErreur] = useState("");
@@ -13,7 +14,7 @@ function Home() {
         fetch("/api/articles")
             .then((res) => res.json())
             .then((donnees) => {
-                setProduits(donnees.articles.slice(0, 6));
+                setProduits(donnees.articles.slice(0, 4)); // Affiche 4 produits max sur l'accueil
                 setChargement(false);
             })
             .catch((err) => {
@@ -23,205 +24,109 @@ function Home() {
     }, []);
 
     return (
-        <div style={{ fontFamily: "Georgia, serif", background: "#faf8f5" }}>
+        <div style={{ fontFamily: "Georgia, serif", background: "#F8F5F0"}}>
 
-            {/* ===== BANNIÈRE DU HAUT (HERO) ===== */}
+
             <div style={{
-                background: "linear-gradient(135deg, #3d1c08, #c0622a)",
-                padding: "80px 20px",
-                textAlign: "center",
-                color: "white",
+                background: "linear-gradient(135deg, #0F171E 0%, #1A2530 100%)",
+                padding: "80px 20px", textAlign: "center", color: "white",
             }}>
-                <h1 style={{ fontSize: "42px", fontWeight: "bold", marginBottom: "16px" }}>
-                    Découvrez les Meilleurs Cafés et Thés du Monde
+                <h1 style={{ fontSize: "42px", fontWeight: "bold", marginBottom: "16px", fontFamily: "Georgia, serif", color: "#F8F5F0" }}>
+                    L'Excellence du Café & L'Élégance du Thé
                 </h1>
-
-                <p style={{ fontSize: "16px", marginBottom: "32px", opacity: 0.85 }}>
-                    Une sélection premium soigneusement choisie pour les connaisseurs.
+                <p style={{ fontSize: "16px", marginBottom: "32px", opacity: 0.8, fontStyle: "italic", color: "#D9D0C1" }}>
+                    Des grands crus et des récoltes rares, sélectionnés pour les palais les plus exigeants.
                 </p>
-
-                {/* Bouton 1 avec animation */}
-                <Link
-                    to="/boutique"
-                    className="bouton-anime"
-                    style={{
-                        background: "white", color: "#c0622a", padding: "14px 28px",
-                        borderRadius: "8px", fontWeight: "bold", textDecoration: "none",
-                        fontSize: "15px", marginRight: "12px", display: "inline-block"
-                    }}
-                >
-                    Découvrir la boutique
+                <Link to="/boutique" className="bouton-anime" style={{
+                    background: "#C5A059", color: "#1A2530", padding: "14px 28px",
+                    borderRadius: "0px", fontWeight: "bold", textDecoration: "none",
+                    fontSize: "13px", marginRight: "12px", display: "inline-block",
+                    letterSpacing: "1px", textTransform: "uppercase"
+                }}>
+                    Explorer la Collection
                 </Link>
-
-                {/* Bouton 2 avec animation */}
-                <Link
-                    to="/about"
-                    className="bouton-anime"
-                    style={{
-                        color: "white", border: "2px solid white", padding: "12px 28px",
-                        borderRadius: "8px", fontWeight: "bold", textDecoration: "none",
-                        fontSize: "15px", display: "inline-block"
-                    }}
-                >
-                    En savoir plus
+                <Link to="/about" className="bouton-anime" style={{
+                    color: "#C5A059", border: "1px solid #C5A059", padding: "13px 28px",
+                    borderRadius: "0px", fontWeight: "bold", textDecoration: "none",
+                    fontSize: "13px", display: "inline-block",
+                    letterSpacing: "1px", textTransform: "uppercase"
+                }}>
+                    Notre Héritage
                 </Link>
             </div>
 
-            {/* ===== SECTION CATÉGORIES ===== */}
             <div style={{ maxWidth: "1100px", margin: "60px auto", padding: "0 20px" }}>
-
-                <h2 style={{ textAlign: "center", fontSize: "28px", marginBottom: "8px" }}>
-                    Nos Catégories
-                </h2>
-                <p style={{ textAlign: "center", color: "#888", marginBottom: "36px" }}>
-                    Cafés et thés du monde entier
-                </p>
+                <h2 style={{ textAlign: "center", fontSize: "28px", marginBottom: "8px", color: "#1A2530" }}>Nos Univers d'Exception</h2>
+                <p style={{ textAlign: "center", color: "#888", marginBottom: "36px", fontStyle: "italic" }}>Un voyage sensoriel à travers les terroirs les plus prestigieux</p>
 
                 <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-
-                    {/* Carte Cafés avec animation de zoom */}
-                    <div className="carte-categorie" style={{
-                        flex: 1, minWidth: "280px", borderRadius: "12px",
-                        overflow: "hidden", position: "relative", height: "240px",
+                    <Link to="/boutique?categorie=Café" className="carte-categorie" style={{
+                        flex: 1, minWidth: "280px", borderRadius: "0px", overflow: "hidden", position: "relative", height: "240px", display: "block", textDecoration: "none"
                     }}>
-                        <img
-                            src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80"
-                            alt="Cafés"
-                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                        />
-                        <div style={{
-                            position: "absolute", bottom: 0, left: 0, right: 0,
-                            background: "linear-gradient(transparent, rgba(0,0,0,0.75))",
-                            padding: "20px", color: "white",
-                        }}>
-                            <h3 style={{ fontSize: "20px", fontWeight: "bold", margin: 0 }}>Cafés Premium</h3>
-                            <p style={{ fontSize: "13px", opacity: 0.85, margin: "4px 0 0" }}>
-                                Sélection de cafés d'exception du monde entier
-                            </p>
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80" alt="Cafés" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent, rgba(26,37,48,0.9))", padding: "20px", color: "white" }}>
+                            <h3 style={{ fontSize: "20px", fontWeight: "bold", margin: 0, color: "#C5A059" }}>Grands Crus de Café</h3>
+                            <p style={{ fontSize: "13px", opacity: 0.9, margin: "4px 0 0", color: "#F8F5F0" }}>Sélection rigoureuse des meilleurs terroirs</p>
                         </div>
-                    </div>
+                    </Link>
 
-                    {/* Carte Thés avec animation de zoom */}
-                    <div className="carte-categorie" style={{
-                        flex: 1, minWidth: "280px", borderRadius: "12px",
-                        overflow: "hidden", position: "relative", height: "240px",
+                    <Link to="/boutique?categorie=Thé" className="carte-categorie" style={{
+                        flex: 1, minWidth: "280px", borderRadius: "0px", overflow: "hidden", position: "relative", height: "240px", display: "block", textDecoration: "none"
                     }}>
-                        <img
-                            src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80"
-                            alt="Thés"
-                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                        />
-                        <div style={{
-                            position: "absolute", bottom: 0, left: 0, right: 0,
-                            background: "linear-gradient(transparent, rgba(0,0,0,0.75))",
-                            padding: "20px", color: "white",
-                        }}>
-                            <h3 style={{ fontSize: "20px", fontWeight: "bold", margin: 0 }}>Thés Raffinés</h3>
-                            <p style={{ fontSize: "13px", opacity: 0.85, margin: "4px 0 0" }}>
-                                Collection de thés fins et infusions artisanales
-                            </p>
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Thés" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent, rgba(26,37,48,0.9))", padding: "20px", color: "white" }}>
+                            <h3 style={{ fontSize: "20px", fontWeight: "bold", margin: 0, color: "#C5A059" }}>Thés Rares & Prestigieux</h3>
+                            <p style={{ fontSize: "13px", opacity: 0.9, margin: "4px 0 0", color: "#F8F5F0" }}>Collection de feuilles fines et infusions délicates</p>
                         </div>
-                    </div>
-
+                    </Link>
                 </div>
             </div>
 
-            {/* ===== SECTION PRODUITS VEDETTES ===== */}
-            <div style={{ background: "white", padding: "60px 20px" }}>
+            <div style={{ background: "white", padding: "80px 20px", borderTop: "1px solid #eaeaea", borderBottom: "1px solid #eaeaea" }}>
                 <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+                    <h2 style={{ textAlign: "center", fontSize: "28px", marginBottom: "8px", color: "#1A2530" }}>Notre Sélection Privilège</h2>
+                    <p style={{ textAlign: "center", color: "#888", marginBottom: "40px", fontStyle: "italic" }}>Les créations les plus prisées de notre Maison</p>
 
-                    <h2 style={{ textAlign: "center", fontSize: "28px", marginBottom: "8px" }}>
-                        Produits Vedettes
-                    </h2>
-                    <p style={{ textAlign: "center", color: "#888", marginBottom: "40px" }}>
-                        Nos produits les plus appréciés
-                    </p>
-
-                    {chargement && <p style={{ textAlign: "center", color: "#888", padding: "40px 0" }}>Chargement des produits...</p>}
-                    {erreur && <p style={{ textAlign: "center", color: "#c0320a", padding: "40px 0" }}>⚠️ {erreur}</p>}
+                    {chargement && <p style={{ textAlign: "center", color: "#888", padding: "40px 0" }}>Préparation de la collection...</p>}
+                    {erreur && <p style={{ textAlign: "center", color: "#888", padding: "40px 0" }}>Notre collection est temporairement indisponible.</p>}
 
                     {!chargement && !erreur && (
-                        <div style={{
-                            display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
-                            gap: "20px", marginBottom: "36px",
-                        }}>
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "30px", marginBottom: "50px" }}>
                             {produits.map((produit) => (
-                                // Carte Produit avec animation de soulèvement
-                                <div
-                                    key={produit.id}
-                                    className="carte-animee"
-                                    style={{
-                                        background: "#faf8f5", borderRadius: "12px",
-                                        overflow: "hidden", boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
-                                    }}
-                                >
-                                    <img
-                                        src={produit.images}
-                                        alt={produit.nom_produit}
-                                        style={{ width: "100%", height: "160px", objectFit: "cover" }}
-                                        onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80"; }}
-                                    />
-                                    <div style={{ padding: "12px" }}>
-                                        <p style={{ fontSize: "12px", color: "#888", margin: "0 0 4px" }}>{produit.categorie}</p>
-                                        <h4 style={{ fontSize: "14px", fontWeight: "bold", margin: "0 0 10px" }}>{produit.nom_produit}</h4>
-                                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                                            <span style={{ fontSize: "16px", fontWeight: "bold", color: "#c0622a" }}>{produit.prix_ttc} €</span>
-
-                                            {/* Bouton Ajouter avec animation */}
-                                            <button className="bouton-anime" style={{
-                                                background: "#c0622a", color: "white", border: "none",
-                                                borderRadius: "8px", padding: "6px 12px", fontSize: "12px",
-                                                fontWeight: "bold", cursor: "pointer",
-                                            }}>
-                                                🛒 Ajouter
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
+                                <ProductCard key={produit.id} produit={produit} />
                             ))}
                         </div>
                     )}
 
                     <div style={{ textAlign: "center" }}>
-                        <Link
-                            to="/boutique"
-                            className="bouton-anime"
-                            style={{
-                                background: "#c0622a", color: "white", padding: "14px 36px",
-                                borderRadius: "8px", fontWeight: "bold", textDecoration: "none",
-                                fontSize: "15px", display: "inline-block"
-                            }}
-                        >
-                            Voir tous les produits
+                        <Link to="/boutique" className="bouton-anime" style={{
+                            background: "#C5A059", color: "#1A2530", padding: "14px 36px",
+                            borderRadius: "0px", fontWeight: "bold", textDecoration: "none",
+                            fontSize: "13px", display: "inline-block", textTransform: "uppercase", letterSpacing: "1px"
+                        }}>
+                            Découvrir toute la Collection
                         </Link>
                     </div>
-
                 </div>
             </div>
 
-            {/* ===== SECTION 3 AVANTAGES ===== */}
-            <div style={{ maxWidth: "1100px", margin: "60px auto", padding: "0 20px" }}>
-                <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-
-                    {/* Cartes avantages avec animation */}
-                    <div className="carte-animee" style={styleCarteAvantage}>
-                        <div style={{ fontSize: "32px", marginBottom: "12px" }}>⭐</div>
-                        <h4 style={{ fontWeight: "bold", marginBottom: "8px" }}>Qualité Premium</h4>
-                        <p style={{ color: "#888", fontSize: "14px", margin: 0 }}>Sélection rigoureuse des meilleurs produits</p>
+            <div style={{ background: "#1A2530", padding: "60px 20px" }}>
+                <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", gap: "30px", flexWrap: "wrap" }}>
+                    <div style={styleCarteAvantageLuxe}>
+                        <div style={{ fontSize: "32px", marginBottom: "16px" }}>✨</div>
+                        <h4 style={styleTitreAvantageLuxe}>Excellence & Tradition</h4>
+                        <p style={styleTexteAvantageLuxe}>Une sélection rigoureuse des plus grands crus pour une qualité inégalée.</p>
                     </div>
-
-                    <div className="carte-animee" style={styleCarteAvantage}>
-                        <div style={{ fontSize: "32px", marginBottom: "12px" }}>⚡</div>
-                        <h4 style={{ fontWeight: "bold", marginBottom: "8px" }}>Livraison Rapide</h4>
-                        <p style={{ color: "#888", fontSize: "14px", margin: 0 }}>Expédition sous 24h partout en France</p>
+                    <div style={styleCarteAvantageLuxe}>
+                        <div style={{ fontSize: "32px", marginBottom: "16px" }}>🛎️</div>
+                        <h4 style={styleTitreAvantageLuxe}>Service Conciergerie</h4>
+                        <p style={styleTexteAvantageLuxe}>Une livraison sur mesure et une expédition soignée, partout en France.</p>
                     </div>
-
-                    <div className="carte-animee" style={styleCarteAvantage}>
-                        <div style={{ fontSize: "32px", marginBottom: "12px" }}>🔒</div>
-                        <h4 style={{ fontWeight: "bold", marginBottom: "8px" }}>Paiement Sécurisé</h4>
-                        <p style={{ color: "#888", fontSize: "14px", margin: 0 }}>Transactions 100% sécurisées et protégées</p>
+                    <div style={styleCarteAvantageLuxe}>
+                        <div style={{ fontSize: "32px", marginBottom: "16px" }}>🗝️</div>
+                        <h4 style={styleTitreAvantageLuxe}>Privilège & Sécurité</h4>
+                        <p style={styleTexteAvantageLuxe}>Des transactions strictement confidentielles et 100% sécurisées.</p>
                     </div>
-
                 </div>
             </div>
 
@@ -229,14 +134,8 @@ function Home() {
     );
 }
 
-const styleCarteAvantage = {
-    flex: 1,
-    minWidth: "200px",
-    background: "white",
-    borderRadius: "12px",
-    padding: "28px",
-    textAlign: "center",
-    boxShadow: "0 2px 10px rgba(0,0,0,0.06)",
-};
+const styleCarteAvantageLuxe = { flex: 1, minWidth: "250px", background: "transparent", border: "1px solid rgba(197, 160, 89, 0.3)", padding: "40px 20px", textAlign: "center", color: "#F8F5F0", transition: "transform 0.3s ease" };
+const styleTitreAvantageLuxe = { fontWeight: "normal", marginBottom: "12px", color: "#C5A059", textTransform: "uppercase", fontSize: "14px", letterSpacing: "1px" };
+const styleTexteAvantageLuxe = { color: "#D9D0C1", fontSize: "13px", margin: 0, lineHeight: "1.6", fontStyle: "italic" };
 
 export default Home;

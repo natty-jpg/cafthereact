@@ -1,105 +1,84 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link } from "react-router-dom";
+import { CartContext } from "../context/CartContext.jsx";
 
 const ProductCard = ({ produit }) => {
-
-    // Pour gérer le hover sur la carte
+    const { ajouterAuPanier } = useContext(CartContext);
     const [survole, setSurvole] = useState(false);
-
-    // Pour gérer le hover sur le bouton
     const [boutonSurvole, setBoutonSurvole] = useState(false);
-
-    // Pour afficher "Ajouté !" après le clic
     const [ajoute, setAjoute] = useState(false);
 
     const handleAjouter = (e) => {
-        e.preventDefault();     // empêche la navigation vers le détail
-        e.stopPropagation();    // empêche le clic de remonter à la carte
+        e.preventDefault();
+        e.stopPropagation();
+        ajouterAuPanier(produit);
         setAjoute(true);
         setTimeout(() => setAjoute(false), 1500);
     };
 
-    // Image de remplacement si la colonne "images" est NULL
     const imageUrl = produit.images
         ? produit.images
-        : `https://placehold.co/400x300/f5ebe0/c0622a?text=${encodeURIComponent(produit.nom_produit)}`;
+        : `https://placehold.co/400x300/1A2530/C5A059?text=${encodeURIComponent(produit.nom_produit)}`;
+
+    const getCouleurCategorie = (categorie) => {
+        switch (categorie?.toLowerCase()) {
+            case "café": return "#452614";
+            case "thé": return "#4a7c59";
+            case "infusion": return "#b07d62";
+            case "accessoire": return "#6c757d";
+            default: return "#1A2530";
+        }
+    };
 
     return (
-        // Le lien englobe toute la carte → clic = aller au détail
-        <Link
-            to={`/articles/${produit.id}`}
-            style={{ textDecoration: "none", color: "inherit" }}
-        >
+        <Link to={`/articles/${produit.id}`} style={{ textDecoration: "none", color: "inherit" }}>
             <div
                 onMouseEnter={() => setSurvole(true)}
                 onMouseLeave={() => setSurvole(false)}
                 style={{
-                    backgroundColor: "white",
-                    borderRadius: "12px",
-                    overflow: "hidden",
-                    boxShadow: survole
-                        ? "0 12px 28px rgba(0,0,0,0.15)"   // ombre plus forte au survol
-                        : "0 2px 10px rgba(0,0,0,0.07)",
-                    transform: survole ? "translateY(-5px)" : "translateY(0)",   // monte légèrement
+                    backgroundColor: "white", borderRadius: "0px", overflow: "hidden",
+                    border: "1px solid #eaeaea",
+                    boxShadow: survole ? "0 12px 28px rgba(0,0,0,0.1)" : "none",
+                    transform: survole ? "translateY(-5px)" : "translateY(0)",
                     transition: "transform 0.25s ease, box-shadow 0.25s ease",
                     cursor: "pointer",
                 }}
             >
-                {/* ---- IMAGE ---- */}
-                <div style={{ position: "relative", overflow: "hidden", height: "190px" }}>
+                <div style={{ position: "relative", overflow: "hidden", height: "200px" }}>
                     <img
-                        src={imageUrl}
-                        alt={produit.nom_produit}
+                        src={imageUrl} alt={produit.nom_produit}
                         style={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "cover",
-                            transform: survole ? "scale(1.06)" : "scale(1)",    // zoom léger sur l'image
+                            width: "100%", height: "100%", objectFit: "cover",
+                            transform: survole ? "scale(1.06)" : "scale(1)",
                             transition: "transform 0.35s ease",
                         }}
-                        onError={(e) => {
-                            e.target.src = `https://placehold.co/400x300/f5ebe0/c0622a?text=${encodeURIComponent(produit.nom_produit)}`;
-                        }}
+                        onError={(e) => { e.target.src = `https://placehold.co/400x300/1A2530/C5A059?text=${encodeURIComponent(produit.nom_produit)}`; }}
                     />
-
-                    {/* Badge catégorie */}
                     <span style={{
                         position: "absolute", top: "10px", left: "10px",
-                        background: "#c0622a", color: "white",
-                        fontSize: "11px", fontWeight: "bold",
-                        padding: "4px 10px", borderRadius: "20px",
+                        background: getCouleurCategorie(produit.categorie),
+                        color: "white", fontSize: "10px",
+                        fontWeight: "bold", padding: "4px 8px", borderRadius: "2px",
+                        letterSpacing: "1px", textTransform: "uppercase"
                     }}>
                         {produit.categorie}
                     </span>
                 </div>
 
-                {/* ---- INFOS ---- */}
-                <div style={{ padding: "14px" }}>
-
-                    {/* Origine */}
+                <div style={{ padding: "20px" }}>
                     <p style={{ fontSize: "12px", color: "#999", margin: "0 0 4px", fontFamily: "Georgia, serif" }}>
                         {produit.origine}
                     </p>
-
-                    {/* Nom */}
                     <h4 style={{
-                        fontSize: "15px", fontWeight: "bold",
-                        margin: "0 0 4px", fontFamily: "Georgia, serif",
-                        color: survole ? "#c0622a" : "#1a1a1a",   // nom devient orangé au survol
-                        transition: "color 0.2s",
+                        fontSize: "16px", fontWeight: "normal", margin: "0 0 10px", fontFamily: "Georgia, serif",
+                        color: survole ? "#C5A059" : "#1A2530", transition: "color 0.2s",
                     }}>
                         {produit.nom_produit}
                     </h4>
 
-                    {/* Type de vente */}
-                    <p style={{ fontSize: "12px", color: "#aaa", margin: "0 0 12px" }}>
-                        {produit.type_vente}
-                    </p>
-
-                    {/* Prix + Bouton */}
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <span style={{ fontSize: "18px", fontWeight: "bold", color: "#c0622a", fontFamily: "Georgia, serif" }}>
-                            {Number(produit.prix_ttc).toFixed(2)} €
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "15px" }}>
+                        <span style={{ fontSize: "16px", fontWeight: "bold", color: "#C5A059", fontFamily: "Georgia, serif" }}>
+                            {Number(produit.prix_ttc || produit.prix_HT || 0).toFixed(2)} €
                         </span>
 
                         <button
@@ -107,20 +86,14 @@ const ProductCard = ({ produit }) => {
                             onMouseEnter={() => setBoutonSurvole(true)}
                             onMouseLeave={() => setBoutonSurvole(false)}
                             style={{
-                                background: ajoute ? "#4caf50" : boutonSurvole ? "#a0521f" : "#c0622a",
-                                color: "white",
-                                border: "none",
-                                borderRadius: "8px",
-                                padding: "8px 14px",
-                                fontSize: "12px",
-                                fontWeight: "bold",
-                                cursor: "pointer",
-                                transition: "background 0.2s, transform 0.15s",
-                                transform: boutonSurvole ? "scale(1.05)" : "scale(1)",
-                                fontFamily: "Georgia, serif",
+                                background: ajoute ? "#1A2530" : boutonSurvole ? "#B38F4D" : "#C5A059",
+                                color: ajoute ? "white" : "#1A2530", border: "none", borderRadius: "0px", padding: "8px 12px",
+                                fontSize: "10px", fontWeight: "bold", cursor: "pointer",
+                                transition: "background 0.2s, color 0.2s", letterSpacing: "0.5px",
+                                textTransform: "uppercase", fontFamily: "Georgia, serif",
                             }}
                         >
-                            {ajoute ? "✓ Ajouté !" : "🛒 Ajouter"}
+                            {ajoute ? "✓ Ajouté" : "+ Ma Sélection"}
                         </button>
                     </div>
                 </div>

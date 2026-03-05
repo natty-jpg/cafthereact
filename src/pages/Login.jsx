@@ -1,205 +1,93 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-function Login() {
-    const navigate = useNavigate();
-
-    // Ce que l'utilisateur tape
+const Login = () => {
     const [email, setEmail] = useState("");
-    const [motDePasse, setMotDePasse] = useState("");
+    const [password, setPassword] = useState("");
 
-    // Messages
-    const [erreur, setErreur] = useState("");
-    const [chargement, setChargement] = useState(false);
-
-    // ---- Quand on clique sur "Se connecter" ----
-    const handleConnexion = async () => {
-
-        // Vérification : champs remplis ?
-        if (!email || !motDePasse) {
-            setErreur("Veuillez remplir tous les champs.");
-            return;
-        }
-
-        setChargement(true);
-        setErreur("");
-
-        try {
-            // On envoie email + mdp (ton backend attend "mdp", pas "password")
-            const reponse = await fetch("/api/clients/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include", // Important : pour que le cookie JWT soit bien sauvegardé
-                body: JSON.stringify({
-                    email: email,
-                    mdp: motDePasse,   // ← ton backend attend "mdp"
-                }),
-            });
-
-            const donnees = await reponse.json();
-
-            if (!reponse.ok) {
-                // Erreur renvoyée par le serveur (mauvais identifiants, etc.)
-                setErreur(donnees.message || "Email ou mot de passe incorrect.");
-            } else {
-                // Connexion réussie → on redirige vers l'accueil
-                navigate("/");
-            }
-
-        } catch (err) {
-            setErreur("Impossible de se connecter au serveur.");
-        }
-
-        setChargement(false);
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        // Logique de connexion à insérer ici
+        console.log("Connexion tentée avec :", email);
     };
 
     return (
-        <div style={{
-            minHeight: "100vh",
-            background: "#faf8f5",
-            fontFamily: "Georgia, serif",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "20px",
-        }}>
+        <div style={{ fontFamily: "Georgia, serif", background: "linear-gradient(180deg, #FFFFFF 0%, #F5F2EB 100%)", minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "60px 20px" }}>
 
-            {/* ===== CARTE DE CONNEXION ===== */}
-            <div style={{
-                background: "white",
-                borderRadius: "16px",
-                boxShadow: "0 4px 24px rgba(0,0,0,0.10)",
-                width: "100%",
-                maxWidth: "420px",
-                overflow: "hidden",
-            }}>
+            <div style={{ maxWidth: "450px", width: "100%", background: "white", padding: "50px 40px", border: "1px solid #eaeaea", boxShadow: "0 10px 40px rgba(0,0,0,0.04)" }}>
 
-                {/* Bandeau orange */}
-                <div style={{
-                    background: "linear-gradient(135deg, #3d1c08, #c0622a)",
-                    padding: "36px 20px",
-                    textAlign: "center",
-                    color: "white",
-                }}>
-                    <div style={{ fontSize: "40px", marginBottom: "10px" }}>☕</div>
-                    <h1 style={{ fontSize: "24px", fontWeight: "bold", margin: "0 0 6px" }}>
-                        Connexion
+                <div style={{ textAlign: "center", marginBottom: "40px" }}>
+                    <h1 style={{ fontSize: "28px", color: "#1A2530", fontWeight: "normal", margin: "0 0 10px", textTransform: "uppercase", letterSpacing: "1px" }}>
+                        Compte Privilège
                     </h1>
-                    <p style={{ fontSize: "14px", opacity: 0.85, margin: 0 }}>
-                        Accédez à votre compte Cal'the
+                    <div style={{ width: "40px", height: "2px", background: "#C5A059", margin: "0 auto 15px" }}></div>
+                    <p style={{ color: "#888", fontStyle: "italic", fontSize: "14px", margin: 0 }}>
+                        Veuillez vous identifier pour accéder à votre espace
                     </p>
                 </div>
 
-                {/* Formulaire */}
-                <div style={{ padding: "32px" }}>
-
-                    {/* Message d'erreur */}
-                    {erreur && (
-                        <div style={{
-                            background: "#fff0ed",
-                            border: "1px solid #f5c0b0",
-                            borderRadius: "8px",
-                            padding: "12px 16px",
-                            color: "#c0320a",
-                            fontSize: "14px",
-                            marginBottom: "20px",
-                        }}>
-                            ⚠️ {erreur}
-                        </div>
-                    )}
-
-                    {/* Champ Email */}
-                    <div style={{ marginBottom: "18px" }}>
-                        <label style={{ display: "block", fontWeight: "bold", fontSize: "13px", marginBottom: "6px", color: "#4a2e1a" }}>
-                            Adresse email
-                        </label>
+                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "25px" }}>
+                    <div>
+                        <label style={labelStyle}>Adresse e-mail</label>
                         <input
                             type="email"
-                            placeholder="votre@email.com"
+                            required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            style={styleChamp}
+                            style={inputStyle}
+                            placeholder="votre@email.com"
                         />
                     </div>
 
-                    {/* Champ Mot de passe */}
-                    <div style={{ marginBottom: "18px" }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
-                            <label style={{ fontWeight: "bold", fontSize: "13px", color: "#4a2e1a" }}>
-                                Mot de passe
-                            </label>
-                            <Link to="/forgot-password" style={{ fontSize: "12px", color: "#c0622a", textDecoration: "none" }}>
-                                Mot de passe oublié ?
-                            </Link>
+                    <div>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                            <label style={labelStyle}>Mot de passe</label>
+                            <Link to="#" style={{ fontSize: "11px", color: "#C5A059", textDecoration: "none", fontStyle: "italic" }}>Oublié ?</Link>
                         </div>
                         <input
                             type="password"
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            style={inputStyle}
                             placeholder="••••••••"
-                            value={motDePasse}
-                            onChange={(e) => setMotDePasse(e.target.value)}
-                            style={styleChamp}
                         />
                     </div>
 
-                    {/* Bouton Se connecter */}
-                    <button
-                        onClick={handleConnexion}
-                        disabled={chargement}
-                        style={{
-                            width: "100%",
-                            background: chargement ? "#d4956a" : "#c0622a",
-                            color: "white",
-                            border: "none",
-                            borderRadius: "8px",
-                            padding: "14px",
-                            fontSize: "15px",
-                            fontWeight: "bold",
-                            cursor: chargement ? "not-allowed" : "pointer",
-                            fontFamily: "Georgia, serif",
-                            marginBottom: "20px",
-                        }}
-                    >
-                        {chargement ? "Connexion en cours..." : "Se connecter"}
+                    <button type="submit" style={{
+                        background: "#1A2530", color: "#C5A059", padding: "16px",
+                        border: "none", fontSize: "12px", fontWeight: "bold",
+                        cursor: "pointer", textTransform: "uppercase", letterSpacing: "1px",
+                        marginTop: "10px", transition: "background 0.3s", width: "100%"
+                    }}>
+                        S'identifier
                     </button>
+                </form>
 
-                    {/* Séparateur */}
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
-                        <div style={{ flex: 1, height: "1px", background: "#e8e0d8" }} />
-                        <span style={{ fontSize: "12px", color: "#bbb" }}>ou</span>
-                        <div style={{ flex: 1, height: "1px", background: "#e8e0d8" }} />
-                    </div>
-
-                    {/* Lien inscription */}
-                    <p style={{ textAlign: "center", fontSize: "14px", color: "#666", margin: "0 0 12px" }}>
-                        Pas encore de compte ?{" "}
-                        <Link to="/register" style={{ color: "#c0622a", fontWeight: "bold", textDecoration: "none" }}>
-                            Créer un compte
-                        </Link>
-                    </p>
-
-                    {/* Retour accueil */}
-                    <p style={{ textAlign: "center", margin: 0 }}>
-                        <Link to="/" style={{ fontSize: "13px", color: "#aaa", textDecoration: "none" }}>
-                            ← Retour à l'accueil
-                        </Link>
-                    </p>
-
+                <div style={{ textAlign: "center", marginTop: "30px", paddingTop: "30px", borderTop: "1px solid #eaeaea" }}>
+                    <p style={{ color: "#555", fontSize: "14px", margin: "0 0 15px" }}>Vous n'avez pas encore de compte ?</p>
+                    <Link to="/register" style={{
+                        color: "#1A2530", fontSize: "12px", fontWeight: "bold", textDecoration: "none",
+                        textTransform: "uppercase", letterSpacing: "1px", borderBottom: "1px solid #C5A059", paddingBottom: "3px"
+                    }}>
+                        Créer un compte
+                    </Link>
                 </div>
-            </div>
 
+            </div>
         </div>
     );
-}
+};
 
-const styleChamp = {
-    width: "100%",
-    padding: "12px 14px",
-    borderRadius: "8px",
-    border: "2px solid #e8e0d8",
-    fontSize: "14px",
-    fontFamily: "Georgia, serif",
-    boxSizing: "border-box",
-    outline: "none",
+// Styles partagés
+const labelStyle = {
+    display: "block", marginBottom: "8px", color: "#1A2530", fontSize: "11px",
+    textTransform: "uppercase", letterSpacing: "1px", fontWeight: "bold"
+};
+
+const inputStyle = {
+    width: "100%", padding: "14px 15px", border: "1px solid #ddd", background: "#FAFAFA",
+    color: "#333", fontFamily: "inherit", fontSize: "14px", outline: "none", boxSizing: "border-box"
 };
 
 export default Login;
