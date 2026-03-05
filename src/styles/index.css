@@ -1,0 +1,118 @@
+:root {
+    --color-cafe: #6F4E37;
+    --color-the: #F44336;
+    --color-bg-light: rgba(255, 255, 255, 0.96);
+    --color-text: rgba(0, 0, 0, 0.96);
+
+    --weight-main: 400;
+    --weight-home: 900;
+    --weight-title: 700;
+    --weight-under-Title: 500;
+    --weight-under-line: 300;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Jost', sans-serif;
+    font-optical-sizing: auto;
+    font-weight: var(--weight-main);
+    font-style: normal;
+    list-style: none;
+}
+
+body {
+    font-weight: normal;
+    background-color: var(--color-bg-light);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3 {
+    font-weight: var(--weight-title);
+}
+
+/* =========================================
+   RESPONSIVE & MOBILE (index.css)
+   ========================================= */
+
+/* --- 1. NAVBAR & MENU BURGER --- */
+.menu-desktop {
+    display: flex;
+}
+.burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #b45309;
+}
+.menu-mobile-container {
+    display: none;
+    flex-direction: column;
+    background-color: white;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-top: 1px solid #eee;
+    z-index: 99;
+}
+.menu-mobile-container.ouvert {
+    display: flex; /* S'affiche quand le state est true */
+}
+
+/* --- 2. REGLES POUR PETITS ECRANS (Mobiles < 768px) --- */
+@media (max-width: 768px) {
+
+    /* Navbar */
+    .menu-desktop { display: none !important; } /* Cache le menu classique */
+    .burger-btn { display: block; } /* Affiche l'icône burger */
+
+    /* Sections générales (Home) */
+    .hero-section {
+        padding: 40px 15px !important;
+    }
+    .hero-section h1 {
+        font-size: 28px !important;
+    }
+    .flex-responsive {
+        flex-direction: column !important; /* Empile les éléments au lieu de les mettre côte à côte */
+    }
+
+    /* Page Boutique (ProductList) */
+    .boutique-layout {
+        flex-direction: column !important;
+        padding: 20px 15px !important;
+    }
+    .boutique-sidebar {
+        width: 100% !important;
+        position: static !important; /* Enlève le côté "collant" sur mobile */
+        margin-bottom: 20px;
+    }
+}
+
+/* --- GRILLE DES PRODUITS --- */
+.grille-produits {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+/* Sur mobile, on force 2 colonnes */
+@media (max-width: 768px) {
+    .grille-produits {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+}

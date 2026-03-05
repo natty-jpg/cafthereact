@@ -1,0 +1,38 @@
+/* ===== Navigation.css ===== */
+
+/* 1. Animation du Logo (petit rebond) */
+.nav-logo {
+    transition: transform 0.3s ease;
+}
+.nav-logo:hover {
+    transform: scale(1.05);
+}
+
+/* 2. Animation des liens du menu central */
+.nav-lien {
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+.nav-lien:hover {
+    color: #c0622a !important; /* Force la couleur orange au survol */
+    transform: scale(1.08); /* Grossit très légèrement */
+}
+
+/* 3. Animation des icônes (Recherche, Connexion, Panier) */
+.nav-icone {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.nav-icone:hover {
+    color: #c0622a !important;
+    transform: scale(1.15) translateY(-2px); /* Grossit et monte un peu */
+}
+
+/* 4. Animation des liens du Footer */
+.footer-lien {
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block; /* Obligatoire pour pouvoir déplacer un élément */
+}
+.footer-lien:hover {
+    color: white !important; /* S'éclaire en blanc pur */
+    transform: translateX(6px); /* Glisse doucement de 6 pixels vers la droite */
+}
